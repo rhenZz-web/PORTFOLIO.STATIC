@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rhen Taguitag • Portfolio</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Rhen Taguitag – Behavioral Science student at University of the Cordilleras.">
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --radius: 8px;
+      --shadow: 0 10px 30px -10px rgba(0,0,0,0.1);
+      --accent: #2e4f7c;
+      --transition: .3s ease;
+      font-family: system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+      color: #1f2d3a;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0;
+      background: var(--bg);
+      line-height:1.5;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+    header {
+      background: var(--accent);
+      color: white;
+      padding:1rem 1.5rem;
+      position:sticky;
+      top:0;
+      z-index:10;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      flex-wrap:wrap;
+      gap:0.5rem;
+    }
+    .logo { font-weight:700; font-size:1.2rem; }
+    nav {
+      display:flex;
+      gap:1rem;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    nav a {
+      color: white;
+      text-decoration:none;
+      padding:.5rem .75rem;
+      border-radius:4px;
+      font-size:.95rem;
+      transition: background var(--transition);
+    }
+    nav a:hover { background: rgba(255,255,255,0.1); }
+    .btn {
+      background: white;
+      color: var(--accent);
+      border: none;
+      padding: .5rem 1rem;
+      border-radius:4px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:.9rem;
+      transition: filter var(--transition);
+    }
+    .btn:hover { filter: brightness(1.05); }
+    .container {
+      max-width: 1000px;
+      margin:1.5rem auto;
+      padding:0 1rem;
+      flex:1;
+    }
+    .hero {
+      display:flex;
+      flex-wrap:wrap;
+      gap:1.5rem;
+      align-items:center;
+      background: var(--card);
+      padding:1.5rem;
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-info {
+      flex:1 1 300px;
+    }
+    .hero-info h1 {
+      margin:0;
+      font-size:2rem;
+    }
+    .badge {
+      display:inline-block;
+      background: #e2e8f0;
+      padding:.25rem .6rem;
+      border-radius:999px;
+      font-size:.65rem;
+      margin-right:.25rem;
+    }
+    .section { margin-top:2rem; }
+    .cards {
+      display:grid;
+      gap:1rem;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    }
+    .card {
+      background: var(--card);
+      padding:1rem 1rem;
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .inline-buttons {
+      display:flex;
+      gap:.5rem;
+      flex-wrap:wrap;
+      margin-top:.75rem;
+    }
+    footer {
+      padding:1rem;
+      text-align:center;
+      font-size:.8rem;
+      color:#555;
+    }
+    .menu-toggle { display:none; background: none; border:none; font-size:1.5rem; color:white; cursor:pointer; }
+    @media (max-width:900px){
+      nav { display:none; width:100%; flex-direction:column; background: rgba(255,255,255,0.05); border-radius:6px; padding:.5rem; }
+      nav.show { display:flex; }
+      .menu-toggle { display:inline-block; }
+    }
+    .pill {
+      background: var(--accent);
+      color: white;
+      padding: .25rem .75rem;
+      border-radius:999px;
+      font-size:.75rem;
+      display:inline-block;
+    }
+    /* login modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items:center;
+      justify-content:center;
+      z-index:100;
+    }
+    .modal-backdrop.active { display:flex; }
+    .modal {
+      background: white;
+      padding:1.5rem;
+      border-radius:10px;
+      width:320px;
+      max-width:90%;
+      box-shadow: 0 25px 60px -10px rgba(0,0,0,0.25);
+      position:relative;
+    }
+    .modal h2 { margin-top:0; }
+    .close-btn {
+      position:absolute;
+      top:8px;
+      right:8px;
+      background:none;
+      border:none;
+      font-size:1.2rem;
+      cursor:pointer;
+    }
+    .form-group { margin-bottom:1rem; }
+    .form-group label { display:block; font-size:.85rem; margin-bottom:4px; }
+    .form-group input {
+      width:100%;
+      padding:.6rem;
+      border:1px solid #ccc;
+      border-radius:4px;
+      font-size:1rem;
+    }
+    .login-actions { display:flex; justify-content:space-between; align-items:center; gap:.5rem; flex-wrap:wrap; }
+    .error { color:#c0392b; font-size:.85rem; margin-top:.25rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Rhen Taguitag</div>
+    <button class="menu-toggle" aria-label="Toggle menu" onclick="toggleMenu()">☰</button>
+    <nav id="main-nav">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <button class="btn" onclick="openLogin()">Log In</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <div class="hero-info">
+        <div class="badge">Behavioral Science Student</div>
+        <h1>Rhen Taguitag</h1>
+        <p>Senior Highschool graduate, currently studying Behavioral Science at the <strong>University of the Cordilleras</strong>. Expected graduation: <span class="pill">2026</span>.</p>
+        <div class="inline-buttons">
+          <a href="#projects" class="btn">View Projects</a>
+          <a href="#contact" class="btn">Get in Touch</a>
+        </div>
+      </div>
+      <div style="flex:0 0 140px; display:flex; align-items:center; justify-content:center;">
+        <div style="width:120px; height:120px; background:#d9e4f5; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:#2e4f7c;">
+          RT
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About</h2>
+      <div class="card">
+        <p>Hello! I'm <strong>Rhen Taguitag</strong>, a Behavioral Science student at the University of the Cordilleras. I’m passionate about understanding human behavior, promoting well-being, and applying research to real-world challenges. This portfolio showcases my background, learning journey, and selected work.</p>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <h2>Education</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>University of the Cordilleras</h3>
+          <p><strong>Behavioral Science</strong><br>Expected Graduation: 2026</p>
+        </div>
+        <div class="card">
+          <h3>University of the Cordilleras</h3>
+          <p><strong>Senior High School</strong><br>Graduate</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Projects / Highlights</h2>
+      <div class="cards">
+        <div class="card">
+          <h4>Project Title 1</h4>
+          <p>Brief description of a behavioral science-related project, research, or activity. You can link to a write-up or include outcomes.</p>
+          <div><a href="#" class="btn">Learn More</a></div>
+        </div>
+        <div class="card">
+          <h4>Project Title 2</h4>
+          <p>Another project, internship experience, or extracurricular involvement.</p>
+          <div><a href="#" class="btn">Learn More</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <div class="card">
+        <p>If you'd like to connect, email me at <a href="mailto:rhen.taguitag@example.com">rhen.taguitag@example.com</a> or link to your social profiles.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div>© 2025 Rhen Taguitag • Behavioral Science • University of the Cordilleras</div>
+  </footer>
+
+  <!-- Login modal -->
+  <div id="login-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-label="Login form">
+      <button class="close-btn" aria-label="Close" onclick="closeLogin()">×</button>
+      <h2>Log In</h2>
+      <div id="error-msg" class="error" style="display:none;"></div>
+      <div class="form-group">
+        <label for="username">Username or Email</label>
+        <input type="text" id="username" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" />
+      </div>
+      <div class="login-actions">
+        <button class="btn" onclick="submitLogin()">Log In</button>
+        <div style="font-size:.8rem;">Forgot <a href="#">password?</a></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById('main-nav');
+      nav.classList.toggle('show');
+    }
+    function openLogin() {
+      document.getElementById('login-modal').classList.add('active');
+      document.getElementById('login-modal').setAttribute('aria-hidden','false');
+    }
+    function closeLogin() {
+      document.getElementById('login-modal').classList.remove('active');
+      document.getElementById('login-modal').setAttribute('aria-hidden','true');
+      document.getElementById('error-msg').style.display='none';
+    }
+    function submitLogin() {
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      const err = document.getElementById('error-msg');
+      if (!user || !pass) {
+        err.textContent = 'Please fill in both fields.';
+        err.style.display = 'block';
+        return;
+      }
+      // placeholder behavior: just simulate success
+      alert('Logged in as ' + user + ' (demo, no actual auth)');
+      closeLogin();
+    }
+    document.addEventListener('click', (e) => {
+      const nav = document.getElementById('main-nav');
+      const toggle = document.querySelector('.menu-toggle');
+      if (window.innerWidth <= 900) {
+        if (!nav.contains(e.target) && !toggle.contains(e.target)) {
+          nav.classList.remove('show');
+        }
+      }
+    });
+    // close modal on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLogin();
+    });
+  </script>
+</body>
+</html>
